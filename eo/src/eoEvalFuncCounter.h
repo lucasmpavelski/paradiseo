@@ -29,6 +29,7 @@
 
 #include "eoEvalFunc.h"
 #include "utils/eoParam.h"
+#include "utils/eoLogger.h"
 
 /**
 Counts the number of evaluations actually performed.
@@ -45,8 +46,9 @@ template<class EOT> class eoEvalFuncCounter : public eoEvalFunc<EOT>, public eoV
         {
             if (_eo.invalid())
             {
-                value()++;
                 func(_eo);
+                value()++;
+                eo::log << eo::xdebug << "eoEvalFuncCounter: " << value() << std::endl;
             }
         }
 
