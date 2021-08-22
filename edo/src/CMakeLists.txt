@@ -13,7 +13,7 @@ set(LIBRARY_OUTPUT_PATH ${EDO_LIB_OUTPUT_PATH})
 ### 3) Look for headers
 ######################################################################################
 
-file(GLOB HDRS edo)
+file(GLOB HDRS edo*)
 install(FILES ${HDRS} DESTINATION include${INSTALL_SUB_DIR}/edo COMPONENT headers)
 
 
